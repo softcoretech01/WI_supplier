@@ -1,0 +1,680 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Ultra-Premium PrimeReact Override */
+  --primary-color: #25D366 !important;
+  /* WhatsApp Green */
+  --primary-color-text: #ffffff !important;
+  --primary-color-hover: #20bd5a !important;
+  /* Darker Green */
+  --primary-500: #25D366 !important;
+  --primary-600: #20bd5a !important;
+  --surface-ground: #f8fafc !important;
+  --text-color: #334155 !important;
+}
+
+body {
+  background-color: var(--surface-ground);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Layout */
+.layout-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout-sidebar {
+  width: 180px;
+  background-color: #0f172a;
+  /* Slate 900 - Dark Premium */
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 10;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08);
+}
+
+.layout-main {
+  flex: 1;
+  margin-left: 180px;
+  padding: 0.5rem;
+  padding-bottom: 100px;
+  background-color: var(--surface-ground);
+}
+
+/* Sidebar Menu */
+.sidebar-logo {
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-logo .text-primary {
+  color: #25D366 !important;
+  /* WhatsApp Green */
+}
+
+.sidebar-logo .text-gray-800 {
+  color: #ffffff !important;
+  /* Force white text */
+}
+
+.sidebar-menu {
+  padding: 0.75rem 0.6rem;
+}
+
+.menu-category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.25rem;
+  border-radius: 8px;
+  color: #94a3b8;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 0.82rem;
+}
+
+.menu-item:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.menu-item .step-indicator {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  margin-right: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.menu-item.active {
+  background-color: rgba(37, 211, 102, 0.15);
+  /* Tinted Green */
+  color: #ffffff;
+}
+
+.menu-item.active .step-indicator {
+  background-color: #25D366;
+  /* Solid Green */
+  color: #ffffff;
+}
+
+.menu-item.disabled {
+  opacity: 0.4;
+}
+
+/* Premium Card */
+.enterprise-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.02);
+  padding: 1rem 0.5rem 2.5rem 0.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid #f1f5f9;
+}
+
+.page-title {
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.5px;
+}
+
+/* Sticky Footer */
+.sticky-footer-action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 260px;
+  /* Offset by sidebar */
+  width: calc(100% - 260px);
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #f1f5f9;
+  padding: 1.25rem 2.5rem;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.02);
+}
+
+/* Enhancements */
+.field-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.p-dropdown,
+.p-calendar,
+.p-inputtext,
+.p-inputnumber-input {
+  width: 100%;
+}
+
+/* Compact inputs for a tighter UI */
+.p-dropdown .p-dropdown-label,
+.p-calendar .p-inputtext,
+.p-inputtext {
+  padding: 0.45rem 0.75rem !important;
+  font-size: 0.85rem !important;
+}
+
+
+.p-dropdown .p-dropdown-trigger,
+.p-calendar .p-button {
+  width: 2.5rem;
+  padding: 0 !important;
+}
+
+/* Premium Compact Calendar Popup */
+.p-datepicker {
+  padding: 0.5rem !important;
+  font-size: 0.85rem !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+
+.p-datepicker table td {
+  padding: 0.25rem !important;
+}
+
+.p-datepicker table td>span {
+  width: 2rem !important;
+  height: 2rem !important;
+}
+
+.p-datepicker .p-datepicker-header {
+  padding: 0.5rem !important;
+}
+
+/* Base border radius for standalone elements */
+.p-dropdown,
+.p-inputnumber-input,
+.p-inputtext:not(.p-calendar .p-inputtext) {
+  border-radius: 8px;
+}
+
+/* Premium Dialog Styles */
+.premium-dialog {
+  border-radius: 16px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  border: none !important;
+  overflow: hidden;
+}
+
+.premium-dialog .p-dialog-header {
+  padding: 1.5rem 1.5rem 0.5rem 1.5rem !important;
+  border-bottom: none !important;
+  background-color: white !important;
+}
+
+.premium-dialog .p-dialog-content {
+  padding: 0 1.5rem 1.5rem 1.5rem !important;
+  background-color: white !important;
+}
+
+.premium-dialog-mask {
+  backdrop-filter: blur(5px) !important;
+  background-color: rgba(15, 23, 42, 0.6) !important;
+}
+
+.p-button {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.p-button.p-button-text {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: #64748b !important;
+}
+
+/* Premium Toast Notification (Glassmorphism) */
+.p-toast {
+  width: 20rem !important;
+  /* Make it even more compact */
+}
+
+/* Target the success message specifically to override PrimeReact's strong internal styles */
+body .p-toast .p-toast-message.p-toast-message-success {
+  background: rgba(37, 211, 102, 0.9) !important;
+  /* Vibrant green translucent background */
+  backdrop-filter: blur(32px) !important;
+  -webkit-backdrop-filter: blur(32px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4), 0 8px 10px -5px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+}
+
+body .p-toast .p-toast-message.p-toast-message-success .p-toast-message-content {
+  padding: 0.5rem 0.75rem !important;
+  /* Dramatically reduced padding for tighter height */
+  align-items: center !important;
+}
+
+/* Force all text and icons to be white */
+body .p-toast .p-toast-message.p-toast-message-success,
+body .p-toast .p-toast-message.p-toast-message-success * {
+  color: #ffffff !important;
+}
+
+body .p-toast .p-toast-message.p-toast-message-success .p-toast-summary {
+  font-size: 0.95rem !important;
+  margin-bottom: 0 !important;
+  margin-right: 0.5rem !important;
+  font-weight: 700 !important;
+}
+
+body .p-toast .p-toast-message.p-toast-message-success .p-toast-detail {
+  font-size: 0.85rem !important;
+}
+
+
+
+body .p-toast .p-toast-message.p-toast-message-success .p-toast-message-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.2rem !important;
+}
+
+.p-button.p-button-text:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  color: #0f172a !important;
+}
+
+/* Fix Calendar showIcon grouping */
+.p-calendar .p-inputtext {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.p-calendar .p-button {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.p-datatable .p-datatable-header,
+.p-datatable .p-datatable-thead>tr>th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.p-datatable .p-datatable-tbody>tr>td {
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Premium WhatsApp Button */
+.btn-whatsapp {
+  background-color: #25D366 !important;
+  border: 1px solid #20bd5a !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-whatsapp:hover {
+  background-color: #20bd5a !important;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Premium Generate Button */
+.btn-generate {
+  background-color: #f59e0b !important;
+  /* Premium Amber 500 */
+  border: 1px solid #d97706 !important;
+  /* Amber 600 */
+  color: #ffffff !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-generate:hover {
+  background-color: #d97706 !important;
+  /* Amber 600 */
+  border-color: #b45309 !important;
+  /* Amber 700 */
+  box-shadow: 0 6px 12px rgba(245, 158, 11, 0.25) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Compact Buttons (Search/Reset) */
+.btn-compact {
+  padding: 0.35rem 0.75rem !important;
+  font-size: 0.85rem !important;
+}
+
+
+.btn-compact .p-button-icon {
+  font-size: 0.85rem !important;
+}
+
+
+/* Print Styles */
+@media print {
+
+  /* Hide the main application completely */
+  #root>div:not(.p-dialog-mask),
+  .layout-wrapper {
+    display: none !important;
+  }
+
+  /* Reset dialog mask to static so it flows naturally on paper */
+  .p-dialog-mask,
+  .p-component-overlay {
+    position: static !important;
+    display: block !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  /* Reset the dialog container */
+  .p-dialog {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Hide header and footer */
+  .p-dialog-header,
+  .p-dialog-footer {
+    display: none !important;
+  }
+
+  /* Ensure content flows onto paper */
+  .p-dialog-content {
+    overflow: visible !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Expand the proposal document to fill the page safely */
+  #printable-proposal {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 1cm !important;
+    /* Give it safe print margins */
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* EXTRA PREMIUM TOUCHES */
+
+/* 1. Silky Smooth Micro-animations for Buttons */
+.p-button {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.p-button:active {
+  transform: scale(0.97) !important;
+}
+
+/* 2. Premium Sidebar Menu Hover Effect */
+.menu-item {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.menu-item:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+  /* Slide in slightly on hover */
+}
+
+/* 3. Glowing Focus Rings for Inputs */
+.p-inputtext:focus,
+.p-dropdown:focus,
+.p-dropdown.p-focus {
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.15) !important;
+  /* WhatsApp Green soft glow */
+  border-color: #25D366 !important;
+  transition: all 0.2s ease;
+}
+
+/* 4. Elegant DataTable Row Hover State */
+.p-datatable .p-datatable-tbody>tr {
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.p-datatable .p-datatable-tbody>tr:hover {
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.05);
+  transform: scale(1.002);
+  z-index: 10;
+  position: relative;
+  border-radius: 8px;
+}
+
+/* 5. Smooth Entrance Animations for Pages */
+.fade-in {
+  animation: slideFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+    filter: blur(0);
+  }
+}
+
+/* 6. Hide Ugly Scrollbars on DataTables */
+.p-datatable-wrapper::-webkit-scrollbar {
+  display: none !important;
+}
+
+.p-datatable-wrapper {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+
+/* 7. Premium PickList Customization */
+.premium-picklist .p-picklist-buttons {
+  padding: 0 0.5rem;
+}
+.premium-picklist .p-picklist-buttons .p-button {
+  background-color: #f8fafc !important;
+  color: #64748b !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  box-shadow: none !important;
+  margin-bottom: 0.25rem !important;
+}
+.premium-picklist .p-picklist-buttons .p-button:hover {
+  background-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+.premium-picklist .p-picklist-list {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0 0 8px 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.premium-picklist .p-picklist-header {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-bottom: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  color: #334155 !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  padding: 0.5rem 0.75rem !important;
+}
+.premium-picklist .p-picklist-item {
+  padding: 0.15rem 0.25rem !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  transition: all 0.2s ease;
+}
+.premium-picklist .p-picklist-item:hover {
+  background-color: #f8fafc !important;
+}
+
+/* 8. Compact Dropdown Customization */
+.compact-dropdown .p-dropdown-items {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.compact-dropdown .p-dropdown-item {
+  padding: 0.35rem 0.75rem !important;
+  font-size: 0.85rem !important;
+}
+
+.compact-dropdown .p-dropdown-filter-container {
+  padding: 0.35rem !important;
+}
+
+.compact-dropdown .p-dropdown-filter {
+  padding: 0.25rem 0.5rem !important;
+  font-size: 0.85rem !important;
+}
+
+/* Custom PickList for Assign Buyers */
+.custom-picklist .p-picklist-header {
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-bottom: 0 !important;
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+  padding: 0.75rem 1rem !important;
+}
+
+.custom-picklist .p-picklist-list {
+  border: 1px solid #e2e8f0 !important;
+  border-bottom-left-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+
+.custom-picklist .p-picklist-buttons {
+  padding: 0 1rem !important;
+}
+
+.custom-picklist .p-picklist-buttons .p-button {
+  background: linear-gradient(145deg, #1e293b, #0f172a) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  margin-bottom: 0.75rem !important;
+  transition: all 0.2s ease-in-out !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.custom-picklist .p-picklist-buttons .p-button:hover {
+  background: linear-gradient(145deg, #334155, #1e293b) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 10px -1px rgba(0, 0, 0, 0.15), 0 2px 4px -1px rgba(0, 0, 0, 0.08) !important;
+}
+
+.custom-picklist .p-picklist-buttons .p-button:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.custom-picklist .p-picklist-buttons .p-button .p-button-icon {
+  font-size: 0.9rem !important;
+}
+.custom-picklist .p-picklist-item {
+  padding: 0.5rem 1rem !important;
+}
+
+/* Premium Tooltip Styling */
+.premium-tooltip .p-tooltip-text {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.premium-tooltip.p-tooltip-top .p-tooltip-arrow {
+  border-top-color: #1e293b;
+}

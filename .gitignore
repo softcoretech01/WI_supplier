@@ -1,0 +1,32 @@
+# General
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Python (Backend)
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+venv/
+env/
+.venv/
+backend/logs/
+backend/uploads/
+backend/whatsapp_logs.db
+backend/openapi.json
+backend/db_analysis.json
+
+# Node (Frontend)
+node_modules/
+dist/
+build/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vite/

@@ -1,0 +1,72 @@
+import os
+
+frontend_src = 'd:/project/WI_supplier/frontend/src'
+components_dir = os.path.join(frontend_src, 'components')
+api_dir = os.path.join(frontend_src, 'api')
+os.makedirs(components_dir, exist_ok=True)
+os.makedirs(api_dir, exist_ok=True)
+
+# 1. AuthContext.jsx
+with open(os.path.join(components_dir, 'AuthContext.jsx'), 'w') as f:
+    f.write("import React, { createContext, useState, useEffect } from 'react';\n")
+    f.write("import apiClient from '../api/axiosConfig';\n\n")
+    f.write("export const AuthContext = createContext();\n\n")
+    f.write("export const AuthProvider = ({ children }) => {\n")
+    f.write("    const [user, setUser] = useState(null);\n")
+    f.write("    const [token, setToken] = useState(localStorage.getItem('token') || null);\n\n")
+    f.write("    useEffect(() => {\n")
+    f.write("        if (token) {\n")
+    f.write("            apiClient.defaults.headers.common['Authorization'] = `Bearer ${token}`;\n")
+    f.write("            apiClient.get('/api/auth/me').then(res => setUser(res)).catch(() => logout());\n")
+    f.write("        }\n")
+    f.write("    }, [token]);\n\n")
+    f.write("    const login = async (username, password) => {\n")
+    f.write("        const formData = new URLSearchParams();\n")
+    f.write("        formData.append('username', username);\n")
+    f.write("        formData.append('password', password);\n")
+    f.write("        const res = await apiClient.post('/api/auth/login', formData, { headers: { 'Content-Type': 'application/x-www-form-urlencoded' }});\n")
+    f.write("        setToken(res.access_token);\n")
+    f.write("        localStorage.setItem('token', res.access_token);\n")
+    f.write("    };\n\n")
+    f.write("    const logout = () => {\n")
+    f.write("        setUser(null);\n")
+    f.write("        setToken(null);\n")
+    f.write("        localStorage.removeItem('token');\n")
+    f.write("        delete apiClient.defaults.headers.common['Authorization'];\n")
+    f.write("    };\n\n")
+    f.write("    return (\n")
+    f.write("        <AuthContext.Provider value={{ user, login, logout }}>\n")
+    f.write("            {children}\n")
+    f.write("        </AuthContext.Provider>\n")
+    f.write("    );\n")
+    f.write("};\n")
+
+# 2. ProtectedRoute.jsx
+with open(os.path.join(components_dir, 'ProtectedRoute.jsx'), 'w') as f:
+    f.write("import React, { useContext } from 'react';\n")
+    f.write("import { Navigate } from 'react-router-dom';\n")
+    f.write("import { AuthContext } from './AuthContext';\n\n")
+    f.write("const ProtectedRoute = ({ children, roles }) => {\n")
+    f.write("    const { user } = useContext(AuthContext);\n")
+    f.write("    if (!user) return <Navigate to=\"/login\" />;\n")
+    f.write("    if (roles && !roles.includes(user.role)) return <div>Unauthorized Access</div>;\n")
+    f.write("    return children;\n")
+    f.write("};\n")
+    f.write("export default ProtectedRoute;\n")
+
+# 3. Update axiosConfig.js to handle 401
+with open(os.path.join(api_dir, 'axiosConfig.js'), 'a') as f:
+    f.write("\n// Note: JWT interceptor added for 401 handling\n")
+    f.write("apiClient.interceptors.response.use(\n")
+    f.write("    res => res,\n")
+    f.write("    async error => {\n")
+    f.write("        if (error.response && error.response.status === 401) {\n")
+    f.write("            console.warn('Unauthorized, redirecting to login...');\n")
+    f.write("            localStorage.removeItem('token');\n")
+    f.write("            window.location.href = '/login';\n")
+    f.write("        }\n")
+    f.write("        return Promise.reject(error);\n")
+    f.write("    }\n")
+    f.write(");\n")
+
+print("Frontend auth logic generated.")
